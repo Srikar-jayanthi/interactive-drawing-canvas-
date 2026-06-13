@@ -13,6 +13,7 @@ const Canvas = ({
   const lastPosRef = useRef({ x: 0, y: 0 });
   const snapshotRef = useRef(null);
   const initialBlankUrlRef = useRef('');
+  const lastSavedFromCanvasRef = useRef('');
 
   // Setup context properties
   const configureContext = useCallback((ctx, customColor = color, customSize = brushSize, customTool = tool) => {
@@ -79,6 +80,11 @@ const Canvas = ({
     const canvas = canvasRef.current;
     if (!canvas || !currentImage) return;
 
+    // If the image matches what we just drew locally, skip reloading to prevent flickering/vanishing
+    if (currentImage === lastSavedFromCanvasRef.current) {
+      return;
+    }
+
     const ctx = canvas.getContext('2d');
     const rect = canvas.getBoundingClientRect();
 
@@ -91,7 +97,6 @@ const Canvas = ({
     }
 
     const img = new Image();
-    img.src = currentImage;
     img.onload = () => {
       // Clear again to prevent any race condition
       ctx.clearRect(0, 0, rect.width, rect.height);
@@ -102,6 +107,7 @@ const Canvas = ({
       // Restore the GCO for tool drawing
       ctx.globalCompositeOperation = prevGCO;
     };
+    img.src = currentImage; // Set src AFTER assigning onload to prevent cached data URL race conditions
   }, [currentImage]);
 
   // Handle initial mount and resize listener
@@ -238,7 +244,9 @@ const Canvas = ({
       // Capture final canvas state and save to history
       const canvas = canvasRef.current;
       if (canvas) {
-        onAddHistory(canvas.toDataURL());
+        const dataUrl = canvas.toDataURL();
+        lastSavedFromCanvasRef.current = dataUrl; // Record the URL we just saved
+        onAddHistory(dataUrl);
       }
     }
   };
