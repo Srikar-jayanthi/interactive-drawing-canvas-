@@ -81,7 +81,7 @@ function App() {
 
     const dataUrl = canvas.toDataURL('image/png');
     const link = document.createElement('a');
-    link.download = `antigravity-art-${Date.now()}.png`;
+    link.download = `drawing-art-${Date.now()}.png`;
     link.href = dataUrl;
     document.body.appendChild(link);
     link.click();

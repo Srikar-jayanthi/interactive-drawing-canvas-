@@ -76,7 +76,7 @@ const Toolbar = ({
         </div>
         <div>
           <h1 className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400 m-0 leading-none">
-            Antigravity Canvas
+            Creative Canvas
           </h1>
           <span className="text-[10px] text-gray-500 font-medium tracking-wider uppercase">Interactive Studio</span>
         </div>

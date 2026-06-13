@@ -32,43 +32,49 @@ const Gallery = ({ drawings, onLoadDrawing, onDeleteDrawing }) => {
             </p>
           </div>
         ) : (
-          drawings.map((drawing, index) => (
-            <div
-              key={drawing.id || index}
-              data-testid={`gallery-item-${index}`}
-              data-test-id={`gallery-item-${index}`}
-              onClick={() => onLoadDrawing(drawing.dataUrl)}
-              className="glass-card rounded-xl overflow-hidden cursor-pointer group flex flex-col relative"
-              title="Click to load drawing onto canvas"
-            >
-              {/* Thumbnail Container */}
-              <div className="aspect-[4/3] bg-[#12131a] relative flex items-center justify-center overflow-hidden border-b border-white/5">
-                <img
-                  src={drawing.dataUrl}
-                  alt={drawing.name}
-                  className="max-w-full max-h-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
-                  // Ensure load verification doesn't fail on slow connections (using inline base64 string)
-                  loading="eager"
-                />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                  <div className="p-2 rounded-full bg-purple-600 text-white shadow-lg scale-90 group-hover:scale-100 transition-transform duration-200">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                    </svg>
+          drawings.map((drawing, index) => {
+            const dataUrl = typeof drawing === 'string' ? drawing : drawing?.dataUrl || '';
+            const name = typeof drawing === 'string' ? `Drawing ${drawings.length - index}` : drawing?.name || `Drawing ${drawings.length - index}`;
+            const date = typeof drawing === 'string' ? 'Saved Session' : drawing?.date || 'Saved Session';
+            const id = typeof drawing === 'string' ? `drawing-${index}` : drawing?.id || `drawing-${index}`;
+
+            return (
+              <div
+                key={id}
+                data-testid={`gallery-item-${index}`}
+                data-test-id={`gallery-item-${index}`}
+                onClick={() => onLoadDrawing(dataUrl)}
+                className="glass-card rounded-xl overflow-hidden cursor-pointer group flex flex-col relative"
+                title="Click to load drawing onto canvas"
+              >
+                {/* Thumbnail Container */}
+                <div className="aspect-[4/3] bg-[#12131a] relative flex items-center justify-center overflow-hidden border-b border-white/5">
+                  <img
+                    src={dataUrl}
+                    alt={name}
+                    className="max-w-full max-h-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
+                    // Ensure load verification doesn't fail on slow connections (using inline base64 string)
+                    loading="eager"
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                    <div className="p-2 rounded-full bg-purple-600 text-white shadow-lg scale-90 group-hover:scale-100 transition-transform duration-200">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                      </svg>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Meta */}
-              <div className="p-3 bg-black/10 flex items-center justify-between">
-                <div className="min-w-0 pr-2">
-                  <p className="text-xs font-semibold text-gray-200 truncate leading-snug">
-                    {drawing.name}
-                  </p>
-                  <p className="text-[10px] text-gray-500 font-medium truncate mt-0.5">
-                    {drawing.date || 'Saved Session'}
-                  </p>
-                </div>
+                {/* Meta */}
+                <div className="p-3 bg-black/10 flex items-center justify-between">
+                  <div className="min-w-0 pr-2">
+                    <p className="text-xs font-semibold text-gray-200 truncate leading-snug">
+                      {name}
+                    </p>
+                    <p className="text-[10px] text-gray-500 font-medium truncate mt-0.5">
+                      {date}
+                    </p>
+                  </div>
 
                 {onDeleteDrawing && (
                   <button
@@ -86,8 +92,9 @@ const Gallery = ({ drawings, onLoadDrawing, onDeleteDrawing }) => {
                 )}
               </div>
             </div>
-          ))
-        )}
+          );
+        })
+      )}
       </div>
     </div>
   );
