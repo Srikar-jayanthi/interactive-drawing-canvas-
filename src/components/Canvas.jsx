@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import { useRef, useEffect, useCallback } from 'react';
 
 const Canvas = ({
   tool,
@@ -15,7 +15,7 @@ const Canvas = ({
   const initialBlankUrlRef = useRef('');
 
   // Setup context properties
-  const configureContext = (ctx, customColor = color, customSize = brushSize, customTool = tool) => {
+  const configureContext = useCallback((ctx, customColor = color, customSize = brushSize, customTool = tool) => {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.lineWidth = customSize;
@@ -27,10 +27,10 @@ const Canvas = ({
       ctx.globalCompositeOperation = 'source-over';
       ctx.strokeStyle = customColor;
     }
-  };
+  }, [color, brushSize, tool]);
 
   // Resize canvas for High-DPI and preserve content
-  const resizeCanvas = (isInitial = false) => {
+  const resizeCanvas = useCallback((isInitial = false) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -72,7 +72,7 @@ const Canvas = ({
         ctx.drawImage(img, 0, 0, rect.width, rect.height);
       };
     }
-  };
+  }, [configureContext, onAddHistory]);
 
   // Handle image load from props (e.g. Undo/Load/Clear)
   useEffect(() => {
@@ -130,7 +130,7 @@ const Canvas = ({
       window.removeEventListener('resize', handleResizeEvent);
       delete window.getCanvasDataURL;
     };
-  }, []);
+  }, [resizeCanvas]);
 
   // Update properties when tool/color/brushSize changes
   useEffect(() => {
@@ -138,7 +138,7 @@ const Canvas = ({
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     configureContext(ctx);
-  }, [tool, color, brushSize]);
+  }, [configureContext]);
 
   // Coordinate mapper relative to canvas client rect
   const getCoordinates = (e) => {

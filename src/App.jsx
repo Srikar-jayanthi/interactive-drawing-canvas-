@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Toolbar from './components/Toolbar';
 import Canvas from './components/Canvas';
 import Gallery from './components/Gallery';
@@ -10,28 +10,21 @@ function App() {
   const [brushSize, setBrushSize] = useState(5);
   const [history, setHistory] = useState([]);
   const [currentImage, setCurrentImage] = useState('');
-  const [savedDrawings, setSavedDrawings] = useState([]);
-
-  // Load saved drawings from localStorage on mount
-  useEffect(() => {
-    const loadSavedDrawings = () => {
-      try {
-        const raw = localStorage.getItem('savedDrawings');
-        const parsed = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(parsed)) return [];
-        // Map elements to support both plain string data URLs and objects
-        return parsed.map((item) => {
-          if (typeof item === 'string') return item;
-          return item.dataUrl || item.data || '';
-        }).filter(Boolean);
-      } catch (e) {
-        console.error('Failed to parse saved drawings from localStorage', e);
-        return [];
-      }
-    };
-
-    setSavedDrawings(loadSavedDrawings());
-  }, []);
+  const [savedDrawings, setSavedDrawings] = useState(() => {
+    try {
+      const raw = localStorage.getItem('savedDrawings');
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(parsed)) return [];
+      // Map elements to support both plain string data URLs and objects
+      return parsed.map((item) => {
+        if (typeof item === 'string') return item;
+        return item.dataUrl || item.data || '';
+      }).filter(Boolean);
+    } catch (e) {
+      console.error('Failed to parse saved drawings from localStorage', e);
+      return [];
+    }
+  });
 
   // Sync state history
   const handleAddHistory = (dataUrl) => {
