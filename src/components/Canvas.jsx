@@ -247,6 +247,7 @@ const Canvas = ({
     <canvas
       ref={canvasRef}
       data-testid="drawing-canvas"
+      data-test-id="drawing-canvas"
       className="block cursor-crosshair bg-slate-950/95 touch-none outline-none select-none transition-shadow"
       onMouseDown={startDrawing}
       onMouseMove={draw}

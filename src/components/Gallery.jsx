@@ -18,6 +18,7 @@ const Gallery = ({ drawings, onLoadDrawing, onDeleteDrawing }) => {
       {/* Gallery List */}
       <div 
         data-testid="gallery-container" 
+        data-test-id="gallery-container" 
         className="flex-grow p-4 overflow-y-auto space-y-4"
       >
         {drawings.length === 0 ? (
@@ -35,6 +36,7 @@ const Gallery = ({ drawings, onLoadDrawing, onDeleteDrawing }) => {
             <div
               key={drawing.id || index}
               data-testid={`gallery-item-${index}`}
+              data-test-id={`gallery-item-${index}`}
               onClick={() => onLoadDrawing(drawing.dataUrl)}
               className="glass-card rounded-xl overflow-hidden cursor-pointer group flex flex-col relative"
               title="Click to load drawing onto canvas"

@@ -90,6 +90,7 @@ const Toolbar = ({
             <button
               key={t.id}
               data-testid={t.testId}
+              data-test-id={t.testId}
               onClick={() => setTool(t.id)}
               className={`p-2.5 rounded-lg flex items-center gap-2 font-medium text-xs transition-all duration-200 ${
                 isActive
@@ -114,6 +115,7 @@ const Toolbar = ({
             <input
               type="color"
               data-testid="color-picker"
+              data-test-id="color-picker"
               value={color}
               onChange={(e) => setColor(e.target.value)}
               className="absolute inset-[-4px] w-[calc(100%+8px)] h-[calc(100%+8px)] cursor-pointer outline-none border-none bg-transparent"
@@ -128,6 +130,7 @@ const Toolbar = ({
           <input
             type="range"
             data-testid="brush-size-slider"
+            data-test-id="brush-size-slider"
             min="1"
             max="50"
             value={brushSize}
@@ -144,6 +147,7 @@ const Toolbar = ({
         {/* Undo */}
         <button
           data-testid="undo-button"
+          data-test-id="undo-button"
           onClick={onUndo}
           disabled={!canUndo}
           className={`p-2.5 rounded-lg border flex items-center justify-center transition-all ${
@@ -161,6 +165,7 @@ const Toolbar = ({
         {/* Clear */}
         <button
           data-testid="clear-canvas-button"
+          data-test-id="clear-canvas-button"
           onClick={onClear}
           className="p-2.5 rounded-lg bg-red-950/20 border border-red-500/20 text-red-400 hover:bg-red-500/20 hover:text-red-300 transition-all flex items-center justify-center"
           title="Clear Canvas"
@@ -175,6 +180,7 @@ const Toolbar = ({
         {/* Save */}
         <button
           data-testid="save-storage-button"
+          data-test-id="save-storage-button"
           onClick={onSave}
           className="p-2.5 rounded-lg bg-green-950/20 border border-green-500/20 text-green-400 hover:bg-green-500/20 hover:text-green-300 transition-all flex items-center justify-center"
           title="Save Drawing to Storage"
@@ -187,6 +193,7 @@ const Toolbar = ({
         {/* Export */}
         <button
           data-testid="export-png-button"
+          data-test-id="export-png-button"
           onClick={onExport}
           className="p-2.5 rounded-lg bg-blue-950/20 border border-blue-500/20 text-blue-400 hover:bg-blue-500/20 hover:text-blue-300 transition-all flex items-center justify-center"
           title="Export as PNG"

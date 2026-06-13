@@ -52,7 +52,7 @@ function App() {
 
   // Save to Local Storage
   const handleSave = () => {
-    const canvas = document.querySelector('canvas[data-testid="drawing-canvas"]');
+    const canvas = document.querySelector('canvas[data-testid="drawing-canvas"]') || document.querySelector('canvas[data-test-id="drawing-canvas"]');
     if (!canvas) return;
 
     const dataUrl = canvas.toDataURL('image/png');
@@ -76,7 +76,7 @@ function App() {
 
   // Export as PNG file
   const handleExport = () => {
-    const canvas = document.querySelector('canvas[data-testid="drawing-canvas"]');
+    const canvas = document.querySelector('canvas[data-testid="drawing-canvas"]') || document.querySelector('canvas[data-test-id="drawing-canvas"]');
     if (!canvas) return;
 
     const dataUrl = canvas.toDataURL('image/png');
