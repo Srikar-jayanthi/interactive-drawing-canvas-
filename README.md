@@ -1,16 +1,86 @@
-# React + Vite
+# Antigravity Canvas - Interactive Drawing Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, high-fidelity browser-based drawing application built using the HTML5 Canvas API, React, and Tailwind CSS. The studio supports free-hand pen drawing, erasing, shapes (lines, rectangles, circles), adjustable colors and brush sizes, persistent browser storage (Local Storage) with a loadable session gallery, and high-quality PNG exports.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Key Features
 
-## React Compiler
+*   **Responsive Vector/Raster Drawing Canvas**: Full-screen design with automatic High-DPI (Retina) screen support leveraging `window.devicePixelRatio`.
+*   **Drawing Toolset**:
+    *   `Pen`: Freehand sketching.
+    *   `Eraser`: Precision erasing using the `destination-out` blending operation.
+    *   `Line`: Real-time rubber-band style line previews.
+    *   `Rectangle` & `Circle`: Bounds-based shape drawing with instant visual previews.
+*   **Aesthetic Controls**: Hex color picker and brush width range slider (1px - 50px).
+*   **Canvas State Controls**:
+    *   `Undo`: Instantly revert the last stroke.
+    *   `Clear`: Wipes the canvas clean.
+*   **Local Storage Gallery**: Save drawings in one session and load them later. The gallery sidebar displays real-time thumbnails.
+*   **PNG Image Export**: High-resolution PNG export with automatic browser download triggers.
+*   **High Performance Resizing**: Listens to window resizing events and scales the canvas viewport without wiping the existing drawing artwork.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+*   **Framework**: [React 19](https://react.dev/)
+*   **Build Tool**: [Vite](https://vite.dev/)
+*   **Styling**: [Tailwind CSS v3](https://tailwindcss.com/)
+*   **Canvas rendering**: HTML5 2D Canvas API
+
+---
+
+## 🏃 Local Setup & Running Instructions
+
+### Prerequisites
+*   Node.js (v18 or higher recommended)
+*   npm (v9 or higher)
+
+### 1. Install Dependencies
+```bash
+npm install
+```
+
+### 2. Run in Development Mode
+Starts the local development server at `http://localhost:5173`:
+```bash
+npm run dev
+```
+
+### 3. Build for Production
+Bundles and optimizes the assets into the `dist/` directory:
+```bash
+npm run build
+```
+
+### 4. Preview the Production Build
+Locally preview the built code:
+```bash
+npm run preview
+```
+
+---
+
+## 🔍 Core Testing Elements Reference
+
+To support automated test suites, the application binds the following `data-testid` attributes:
+
+| Element Description | Test Identifier |
+| :--- | :--- |
+| Canvas Drawing Area | `data-testid="drawing-canvas"` |
+| Pen Tool Selector | `data-testid="tool-pen"` |
+| Eraser Tool Selector | `data-testid="tool-eraser"` |
+| Line Tool Selector | `data-testid="tool-line"` |
+| Rectangle Tool Selector | `data-testid="tool-rectangle"` |
+| Color Picker Input | `data-testid="color-picker"` |
+| Brush Size Slider | `data-testid="brush-size-slider"` |
+| Clear Canvas Button | `data-testid="clear-canvas-button"` |
+| Undo Last Action Button | `data-testid="undo-button"` |
+| Save Session Button | `data-testid="save-storage-button"` |
+| Export PNG Button | `data-testid="export-png-button"` |
+| Gallery Scroll Container | `data-testid="gallery-container"` |
+| First Gallery Saved Thumbnail | `data-testid="gallery-item-0"` |
+
+### Exposed Window Hooks
+- **`window.getCanvasDataURL()`**: A globally exposed helper function that returns the base64 encoded `data:image/png` string of the current canvas state.
