@@ -136,7 +136,8 @@ const Canvas = ({
       window.removeEventListener('resize', handleResizeEvent);
       delete window.getCanvasDataURL;
     };
-  }, [resizeCanvas]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Update properties when tool/color/brushSize changes
   useEffect(() => {

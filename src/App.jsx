@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import Toolbar from './components/Toolbar';
 import Canvas from './components/Canvas';
 import Gallery from './components/Gallery';
@@ -27,31 +27,31 @@ function App() {
   });
 
   // Sync state history
-  const handleAddHistory = (dataUrl) => {
+  const handleAddHistory = useCallback((dataUrl) => {
     setHistory((prev) => [...prev, dataUrl]);
     setCurrentImage(dataUrl);
-  };
+  }, []);
 
   // Undo action
-  const handleUndo = () => {
+  const handleUndo = useCallback(() => {
     if (history.length > 1) {
       const newHistory = history.slice(0, -1);
       setHistory(newHistory);
       setCurrentImage(newHistory[newHistory.length - 1]);
     }
-  };
+  }, [history]);
 
   // Clear canvas action
-  const handleClear = () => {
+  const handleClear = useCallback(() => {
     if (history.length > 0) {
       const blankUrl = history[0];
       setHistory([blankUrl]);
       setCurrentImage(blankUrl);
     }
-  };
+  }, [history]);
 
   // Save to Local Storage
-  const handleSave = () => {
+  const handleSave = useCallback(() => {
     const canvas = document.querySelector('canvas[data-testid="drawing-canvas"]') || document.querySelector('canvas[data-test-id="drawing-canvas"]');
     if (!canvas) return;
 
@@ -59,23 +59,23 @@ function App() {
     const updated = [dataUrl, ...savedDrawings];
     setSavedDrawings(updated);
     localStorage.setItem('savedDrawings', JSON.stringify(updated));
-  };
+  }, [savedDrawings]);
 
   // Load drawing from Gallery
-  const handleLoadDrawing = (dataUrl) => {
+  const handleLoadDrawing = useCallback((dataUrl) => {
     setHistory((prev) => [...prev, dataUrl]);
     setCurrentImage(dataUrl);
-  };
+  }, []);
 
   // Delete drawing from Gallery
-  const handleDeleteDrawing = (indexToDelete) => {
+  const handleDeleteDrawing = useCallback((indexToDelete) => {
     const updated = savedDrawings.filter((_, index) => index !== indexToDelete);
     setSavedDrawings(updated);
     localStorage.setItem('savedDrawings', JSON.stringify(updated));
-  };
+  }, [savedDrawings]);
 
   // Export as PNG file
-  const handleExport = () => {
+  const handleExport = useCallback(() => {
     const canvas = document.querySelector('canvas[data-testid="drawing-canvas"]') || document.querySelector('canvas[data-test-id="drawing-canvas"]');
     if (!canvas) return;
 
@@ -86,7 +86,7 @@ function App() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  };
+  }, []);
 
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-[#090a0f] text-gray-100">
